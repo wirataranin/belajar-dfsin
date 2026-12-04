@@ -1,0 +1,54 @@
+[
+  {
+    "day": 31,
+    "phase": "Fase 6: Lanjutan (Hari 31+)",
+    "chfiModule": "Lanjutan OSINT Lab 01: Bellingcat & Trace Labs Practice",
+    "title": "Latihan Praktik Geolokasi & Verifikasi Kasus Terbuka Pertama",
+    "estimatedMinutes": 45,
+    "summary": "Contoh materi lanjutan OSINT Hari 31: memecahkan tantangan geolokasi publik pertama menggunakan metode verifikasi berjenjang dan pencatatan bukti SHA-256.",
+    "analogy": "Sekarang saatnya menguji seluruh lensa pemeriksaan yang kamu pelajari selama 30 hari pada skenario tantangan terbuka yang legal.",
+    "sections": [
+      {
+        "heading": "1. Langkah Kerja Tantangan Pertama",
+        "paragraphs": [
+          "Buka profil browser risetmu, pilih satu tantangan geolokasi pemula dari repositori latihan legal (misal Bellingcat Online Investigation Challenges), dan catat seluruh langkah di lembar kerja."
+        ],
+        "bullets": [
+          "Identifikasi minimal 3 petunjuk visual di gambar.",
+          "Verifikasi koordinat melalui citra satelit dan Street View.",
+          "Dokumentasikan tautan koordinat beserta screenshot yang sudah dihitung hash SHA-256-nya."
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Coordinate Verification",
+        "def": "Memastikan titik koordinat peta cocok secara tepat dengan sudut pandang bangunan dan jalan pada foto."
+      }
+    ],
+    "practice": {
+      "title": "Latihan Hari 31",
+      "steps": [
+        "Catat koordinat hasil temuanmu dan tiga ciri pencocokan antara foto dengan peta satelit."
+      ]
+    },
+    "checklist": [
+      "Saya sudah mendokumentasikan bukti pencocokan lokasi secara sistematis."
+    ],
+    "quiz": [
+      {
+        "question": "Apa bukti terkuat bahwa koordinat peta yang kamu temukan memang lokasi persis pengambilan foto?",
+        "options": [
+          "Kecocokan minimal 3 penanda fisik (sudut jalan, bangunan, dan rambu) antara foto dan citra satelit/Street View",
+          "Tebakan berdasarkan warna langit saja"
+        ],
+        "answerIndex": 0,
+        "explanation": "Kecocokan multi-objek dan sudut pandang membuktikan lokasi secara akurat."
+      }
+    ],
+    "sources": [
+      "Bellingcat Online Investigation Toolkit",
+      "Berkeley Protocol Chapter 3"
+    ]
+  }
+]

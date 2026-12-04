@@ -1,0 +1,57 @@
+[
+  {
+    "day": 31,
+    "phase": "Fase 6: Lanjutan (Hari 31+)",
+    "chfiModule": "Lanjutan Lab 01: Autopsy & Disk Image Practice",
+    "title": "Praktik Bedah Disk Image Pertama Memakai Autopsy",
+    "estimatedMinutes": 45,
+    "summary": "Materi contoh Hari 31 (tingkat lanjutan): memasang forensic image latihan ke Autopsy dan memverifikasi nilai hash sebelum mulai mencari bukti.",
+    "analogy": "Jika 30 hari pertama adalah belajar aturan lalu lintas dan membaca peta, Hari 31 adalah pertama kalinya kamu duduk di balik kemudi mobil lab forensik (Autopsy) di lintasan latihan yang aman.",
+    "sections": [
+      {
+        "heading": "1. Persiapan Lab Praktik Offline",
+        "paragraphs": [
+          "Unduh Autopsy (gratis) dan salah satu skenario image ringan dari NIST CFReDS di mesin latihan terisolasi."
+        ],
+        "bullets": [
+          "Buat New Case dengan nama kasus dan nomor bukti yang rapi.",
+          "Tambahkan Data Source berjenis Disk Image (.dd atau .E01).",
+          "Catat hash SHA-256 awal dan aktifkan Ingest Modules dasar (Hash Lookup, File Type Identification, Recent Activity)."
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Ingest Module",
+        "def": "Modul pemroses otomatis di Autopsy yang mengekstrak tipe file, histori web, email, dan kata kunci."
+      }
+    ],
+    "practice": {
+      "title": "Latihan Hari 31",
+      "steps": [
+        "Catat langkah pembuatan kasus baru di Autopsy beserta daftar Ingest Module yang kamu pilih.",
+        "Pastikan hash file image cocok dengan hash yang tercantum di situs sumber dataset."
+      ]
+    },
+    "checklist": [
+      "Saya paham cara membuat kasus baru di Autopsy tanpa mengubah file image asli.",
+      "Saya tahu fungsi Ingest Modules dasar."
+    ],
+    "quiz": [
+      {
+        "question": "Apa hal pertama yang harus dicocokkan setelah mengunduh disk image latihan sebelum menganalisisnya di Autopsy?",
+        "options": [
+          "Mencocokkan hash (MD5/SHA-256) file unduhan dengan nilai resmi penyedia dataset",
+          "Membuka image dengan Notepad",
+          "Mengubah nama file menjadi .mp4"
+        ],
+        "answerIndex": 0,
+        "explanation": "Verifikasi hash memastikan file image latihan tidak rusak saat proses pengunduhan."
+      }
+    ],
+    "sources": [
+      "Autopsy User Documentation",
+      "NIST CFReDS Datasets"
+    ]
+  }
+]
