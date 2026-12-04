@@ -1,0 +1,30 @@
+{
+  "name": "Catatan Lab DFIR & OSINT 30 Hari+",
+  "short_name": "DFIR & OSINT",
+  "description": "Aplikasi belajar mandiri Digital Forensik (CHFI) dan OSINT 30 hari+ dengan stopwatch, grafik belajar, lab interaktif, dan materi lanjutan.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1b3b5f",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
