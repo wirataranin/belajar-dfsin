@@ -924,6 +924,25 @@ textarea:disabled {
   margin: 10px 0;
 }
 
+.case-lab-stage {
+  margin-top: 22px;
+}
+
+.case-lab-stage h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.case-lab-stage .lab-feedback {
+  margin-top: 12px;
+}
+
+.case-lab-finish {
+  margin: 18px 0 0;
+  font-weight: 700;
+  color: var(--accent, #176b59);
+}
+
 .quiz-score-badge {
   align-self: center;
   font-weight: 700;

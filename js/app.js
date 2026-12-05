@@ -9,19 +9,19 @@
 
   var TRACK_META = {
     dfir: {
-      tag: 'DFIR-30',
+      tag: 'DFIR-60',
       brandTitle: 'Catatan Lab Digital Forensik',
       brandSub: 'Kurikulum Pemula CHFI, NIST & DFIR',
-      docTitle: 'Catatan Lab DFIR: Belajar Digital Forensik & CHFI 30 Hari+',
+      docTitle: 'Catatan Lab DFIR: Belajar Digital Forensik & CHFI 60 Hari',
       searchPlaceholder: 'Cari topik (misal: hash, NTFS, log)...',
       moduleFallback: 'CHFI',
       shortLabel: 'Digital Forensik (CHFI)'
     },
     osint: {
-      tag: 'OSINT-30',
-      brandTitle: 'Catatan Lab OSINT 30 Hari',
+      tag: 'OSINT-60',
+      brandTitle: 'Catatan Lab OSINT 60 Hari',
       brandSub: 'Jalur OSINT: NATO, ATP 2-22.9, SANS SEC487 & Berkeley',
-      docTitle: 'Catatan Lab OSINT: Kurikulum Pelatihan Resmi 30 Hari+',
+      docTitle: 'Catatan Lab OSINT: Kurikulum Praktik 60 Hari',
       searchPlaceholder: 'Cari topik (misal: dork, WHOIS, DNS, EXIF)...',
       moduleFallback: 'OSINT',
       shortLabel: 'OSINT'
@@ -472,7 +472,9 @@
     var noteText = bucket.notes[lesson.day] || '';
     var savedChecks = bucket.checklists[lesson.day] || [];
     var savedQuiz = bucket.quizScores && bucket.quizScores[lesson.day];
-    var dailyLab = window.DFIR_DAILY_LABS && window.DFIR_DAILY_LABS[activeTrack] && window.DFIR_DAILY_LABS[activeTrack][lesson.day];
+    var dailyLab = lesson.day > 30
+      ? window[activeTrack === 'osint' ? 'OSINT_ADVANCED_LABS' : 'DFIR_ADVANCED_LABS'] && window[activeTrack === 'osint' ? 'OSINT_ADVANCED_LABS' : 'DFIR_ADVANCED_LABS'][lesson.day - 31]
+      : window.DFIR_DAILY_LABS && window.DFIR_DAILY_LABS[activeTrack] && window.DFIR_DAILY_LABS[activeTrack][lesson.day];
     var prevLesson = curriculum.find(function (l) { return l.day === lesson.day - 1; });
     var nextLesson = curriculum.find(function (l) { return l.day === lesson.day + 1; });
 
@@ -639,7 +641,11 @@
       '</article>';
 
     if (dailyLab) {
-      window.DFIRLabs.renderDailyLab(activeTrack, lesson.day, container.querySelector('#daily-lab-slot'));
+      if (lesson.day > 30) {
+        window.DFIRLabs.renderCaseLab(activeTrack, lesson.day, container.querySelector('#daily-lab-slot'));
+      } else {
+        window.DFIRLabs.renderDailyLab(activeTrack, lesson.day, container.querySelector('#daily-lab-slot'));
+      }
     }
     if (lesson.interactiveLab) {
       window.DFIRLabs.renderLab(lesson.interactiveLab, container.querySelector('#interactive-lab-slot'));

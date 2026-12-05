@@ -1091,30 +1091,31 @@ window.DFIR_CURRICULUM_PART2 = [
   {
     day: 30,
     phase: "Fase 5: Forensik Modern & Laporan",
-    chfiModule: "Evaluasi 30 Hari & Peta Jalan Hari 31+",
-    title: "Lulus Tingkat Beginner & Cara Memperbarui Materi Hari 31+",
+    chfiModule: "Evaluasi Dasar & Persiapan Kasus Hari 31–60",
+    title: "Tinjau Dasar dan Mulai 30 Hari Praktik Kasus",
     estimatedMinutes: 30,
-    summary: "Merayakan pencapaian 30 hari dari nol ke Beginner, mengevaluasi topik yang masih perlu diulang, dan menyiapkan rencana materi lanjutan Hari 31 dan seterusnya.",
-    analogy: "Selama 30 hari ini kamu sudah membangun fondasi rumah yang kokoh: tahu aturan hukum bukti (ACPO, CoC), paham cara kerja disk & file system, mengerti jejak Windows/Linux/RAM, mampu membaca log jaringan, web, email, hingga menulis laporan. Mulai Hari 31, kamu siap mengisi rumah itu dengan praktik alat profesional sungguhan!",
+    summary: "Tinjau 30 hari dasar, lalu siapkan catatan kerja untuk rangkaian praktik kasus Hari 31 sampai 60.",
+    analogy: "Tiga puluh hari pertama adalah bekal mengenali alat dan istilah. Mulai Hari 31, kamu akan memakai bekal itu untuk membaca bukti latihan, memilih langkah pemeriksaan, dan menulis kesimpulan yang bisa diuji.",
     sections: [
       {
-        heading: "1. Peta Jalan Praktik Hari 31 dan Seterusnya (Lanjutan)",
+        heading: "1. Peta Jalan Praktik Hari 31–60",
         paragraphs: [
-          "Website ini dirancang agar bisa terus kamu kembangkan tanpa kehilangan progres 30 hari pertamamu. Di tab 'Update Materi (31+)' di atas, kamu bisa langsung menulis materi Hari 31, 32, 33... atau mengimpor paket materi format JSON."
+          "Hari 31–60 sudah tersedia. Setiap hari dimulai dari kasus latihan, potongan bukti, dua keputusan di lab, tugas praktik, dan kuis. Gunakan catatan pribadi untuk menyimpan alasan serta batas kesimpulanmu."
         ],
         bullets: [
-          "Hari 31-35 (Usulan): Praktik lab gratis dengan Autopsy & The Sleuth Kit menggunakan image latihan publik (seperti Digital Corpora / CFReDS NIST).",
-          "Hari 36-40 (Usulan): Praktik bedah Windows Registry & Timeline menggunakan Eric Zimmerman Tools (MFTECmd, PECmd, Registry Explorer).",
-          "Hari 41-45 (Usulan): Praktik analisis PCAP nyata di Wireshark & tantang diri di platform latihan DFIR (CyberDefenders / LetsDefend / Blue Team Labs Online).",
-          "Hari 46+ (Usulan): Praktik Volatility 3 pada memory dump kasus malware."
+          "Hari 31–36: label bukti, serah terima, hash, akuisisi, bukti sementara, dan zona waktu.",
+          "Hari 37–42: signature file, alokasi cluster, USB, celah log, Prefetch, dan waktu file.",
+          "Hari 43–48: autentikasi, proses, sesi, timeline, DNS, dan aliran jaringan.",
+          "Hari 49–54: web, email, tautan, sampel asing, cloud, dan metadata foto.",
+          "Hari 55–60: korelasi artefak, hipotesis, dan laporan kasus mandiri."
         ]
       },
       {
-        heading: "2. Cara Menambah Materi Hari 31 Sekarang atau Nanti",
+        heading: "2. Cara Memulai Praktik Hari 31",
         bullets: [
-          "Klik tab 'Update Materi (31+)' di navigasi atas.",
-          "Pilih 'Tambah Materi Hari Baru' (otomatis mengisi Hari ke-31), atau pakai fitur 'Import JSON' dengan template yang sudah disediakan.",
-          "Jangan lupa klik 'Ekspor Cadangan Lengkap' secara berkala agar catatan, stopwatch, dan materi barumu tersimpan aman sebagai file."
+          "Klik tombol Berikutnya: Hari 31 di bawah halaman ini.",
+          "Baca kasus, tulis dugaanmu, lalu periksa dua keputusan pada lab interaktif.",
+          "Kerjakan tugas praktik dan kuis; ekspor cadangan berkala agar catatanmu aman saat pindah perangkat."
         ]
       }
     ],
@@ -1127,12 +1128,12 @@ window.DFIR_CURRICULUM_PART2 = [
       steps: [
         "Buka tab 'Grafik Belajar' untuk melihat total jam belajarmu selama 30 hari ini.",
         "Tulis di catatan Hari 30 topik mana dari Fase 1-5 yang paling ingin kamu perdalam di Hari 31.",
-        "Coba buka tab 'Update Materi (31+)' untuk melihat formulir penambahan materi lanjutan."
+        "Buka Hari 31 dan siapkan tabel bukti sederhana untuk kasus pertama."
       ]
     },
     checklist: [
       "Saya memahami gambaran besar seluruh domain CHFI dari nol.",
-      "Saya tahu cara melihat grafik progres dan menambah materi Hari 31+ di website ini."
+      "Saya tahu cara membuka Hari 31 dan menyimpan catatan praktik."
     ],
     quiz: [
       {

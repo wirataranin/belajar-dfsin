@@ -1046,26 +1046,27 @@ window.OSINT_CURRICULUM_PART2 = [
     day: 30,
     phase: "Fase 5: Breach Data, Link Analysis & Laporan OSINT",
     chfiModule: "SANS SEC487 Day 6 Capstone & SANS SEC587 Roadmap",
-    title: "Lulus OSINT Beginner & Peta Jalan Lanjutan Hari 31+",
+    title: "Tinjau Dasar dan Mulai 30 Hari Praktik OSINT",
     estimatedMinutes: 35,
-    summary: "Merayakan penyelesaian 30 hari dasar OSINT dan menyiapkan materi Hari 31+ untuk praktik langsung (Trace Labs, Bellingcat Challenges, Maltego, dan automasi).",
-    analogy: "Dalam 30 hari ini kamu sudah beralih dari pengguna internet biasa menjadi calon analis OSINT yang paham disiplin intelijen NATO/ATP 2-22.9, etika PBB Berkeley Protocol, dan teknik teknis SANS SEC487 (Dork, Web/SSL, DNS/ASN, SOCMINT, Metadata, Geolokasi, dan Pelaporan). Mulai Hari 31, saatnya mengasah jam terbang di skenario CTF dan studi kasus nyata yang legal!",
+    summary: "Tinjau 30 hari dasar OSINT dan siapkan catatan sumber untuk rangkaian kasus latihan Hari 31 sampai 60.",
+    analogy: "Tiga puluh hari pertama memberimu peta cara mencari dan menilai sumber. Mulai Hari 31, kamu akan memeriksa klaim latihan, menyimpan jejak sumber, dan menulis apa yang terbukti serta apa yang masih belum jelas.",
     sections: [
       {
-        heading: "1. Peta Jalan Praktik OSINT Lanjutan (Hari 31+)",
+        heading: "1. Peta Jalan Praktik OSINT Hari 31–60",
         bullets: [
-          "Hari 31-35 (Usulan): Latihan tantangan geolokasi & verifikasi legal (seperti Bellingcat Challenges atau latihan OSINT CTF pemula).",
-          "Hari 36-40 (Usulan): Praktik otomatisasi pasif di VM riset memakai ExifTool, SpiderFoot / Recon-ng, atau Maltego Community Edition.",
-          "Hari 41-45 (Usulan): Menggabungkan OSINT + Digital Forensik (CHFI): melacak IP/domain dari log firewall/email phishing di CHFI memakai WHOIS, ASN, CT Logs, dan VirusTotal Hash!",
-          "Hari 46+ (Usulan): Topik lanjutan setara SANS SEC587 (API scraping etis, analisis jaringan korporat lintas negara, dan studi kasus maritim/penerbangan publik ADS-B/AIS)."
+          "Hari 31–36: rencana riset, sumber, arsip, klaim, dan catatan kerja.",
+          "Hari 37–42: pencarian, web, DNS, sertifikat, dan hubungan domain-IP.",
+          "Hari 43–48: asal dokumen, identitas organisasi, registri, peta, dan metadata.",
+          "Hari 49–54: citra historis, bayangan, foto, video, klaim viral, dan koordinasi akun.",
+          "Hari 55–60: akun, peta hubungan, tanggal, penilaian sumber, laporan, dan investigasi mandiri."
         ]
       },
       {
-        heading: "2. Cara Menambah Materi OSINT Hari 31+ di Website Ini",
+        heading: "2. Cara Memulai Praktik Hari 31",
         bullets: [
-          "Klik tab 'Update Materi (31+)' di atas.",
-          "Pastikan memilih Jalur Materi: 'OSINT' di formulir editor atau siapkan file JSON materi lanjutan.",
-          "Progres 30 hari CHFI dan 30 hari OSINT-mu tersimpan terpisah dan aman."
+          "Klik tombol Berikutnya: Hari 31 di bawah halaman ini.",
+          "Baca kasus, catat URL dan waktu dari bukti latihan, lalu buat keputusan di lab.",
+          "Kerjakan tugas praktik dan kuis; progres kedua jalur tersimpan terpisah."
         ]
       }
     ],
@@ -1082,7 +1083,7 @@ window.OSINT_CURRICULUM_PART2 = [
     },
     checklist: [
       "Saya memahami sinergi antara Digital Forensik (CHFI) dan OSINT.",
-      "Saya tahu cara menambahkan materi OSINT Hari 31+ di tab Update Materi."
+      "Saya siap mulai praktik kasus OSINT Hari 31."
     ],
     quiz: [
       {

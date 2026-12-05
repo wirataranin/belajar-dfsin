@@ -167,10 +167,13 @@
     var base2 = t === 'osint'
       ? (Array.isArray(window.OSINT_CURRICULUM_PART2) ? window.OSINT_CURRICULUM_PART2 : [])
       : (Array.isArray(window.DFIR_CURRICULUM_PART2) ? window.DFIR_CURRICULUM_PART2 : []);
+    var advanced = t === 'osint'
+      ? (Array.isArray(window.OSINT_ADVANCED_DAYS) ? window.OSINT_ADVANCED_DAYS : [])
+      : (Array.isArray(window.DFIR_ADVANCED_DAYS) ? window.DFIR_ADVANCED_DAYS : []);
     var customList = Array.isArray(state[keys.customDaysKey]) ? state[keys.customDaysKey] : [];
     var byDay = {};
 
-    base1.concat(base2).forEach(function (item) {
+    base1.concat(base2, advanced).forEach(function (item) {
       byDay[item.day] = Object.assign({}, item, { isCustom: false });
     });
 

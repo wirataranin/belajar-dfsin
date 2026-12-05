@@ -822,6 +822,57 @@
     });
   }
 
+  function renderCaseLab(track, day, container) {
+    if (!container) return;
+    var cases = window[track === 'osint' ? 'OSINT_ADVANCED_LABS' : 'DFIR_ADVANCED_LABS'];
+    var lab = cases && cases[day - 31];
+    if (!lab) return;
+    container.innerHTML =
+      '<section class="lab-card daily-lab case-lab" aria-labelledby="case-lab-title">' +
+        '<div class="lab-header"><h2 id="case-lab-title" class="callout-title">Lab Kasus: ' + escapeHTML(lab.title) + '</h2>' +
+        '<span class="lab-badge">LAB HARI ' + day + '</span></div>' +
+        '<p class="daily-lab-intro">Periksa bukti latihan. Pilih temuan yang paling menentukan, lalu tentukan langkah berikutnya. Catat alasanmu sebelum melihat umpan balik.</p>' +
+        '<div class="daily-lab-case"><strong>Situasi</strong><p>' + escapeHTML(lab.situation) + '</p></div>' +
+        '<div class="case-lab-stage"><h3>1. Temukan petunjuk utama</h3>' +
+          '<p class="daily-lab-prompt">Potongan bukti mana yang paling perlu ditindaklanjuti?</p>' +
+          '<div class="daily-lab-choices case-lab-evidence" role="group" aria-label="Pilih potongan bukti">' +
+          lab.evidence.map(function (line, i) { return '<button type="button" class="daily-lab-choice" data-answer="' + i + '">' + escapeHTML(line) + '</button>'; }).join('') + '</div>' +
+          '<div class="lab-feedback case-lab-clue-feedback" role="status" aria-live="polite" hidden></div></div>' +
+        '<div class="case-lab-stage"><h3>2. Putuskan pemeriksaan berikutnya</h3>' +
+          '<p class="daily-lab-prompt">Apa yang akan kamu lakukan setelah temuan itu?</p>' +
+          '<div class="daily-lab-choices case-lab-actions" role="group" aria-label="Pilih langkah berikutnya">' +
+          lab.actions.map(function (line, i) { return '<button type="button" class="daily-lab-choice" data-answer="' + i + '">' + escapeHTML(line) + '</button>'; }).join('') + '</div>' +
+          '<div class="lab-feedback case-lab-action-feedback" role="status" aria-live="polite" hidden></div></div>' +
+        '<p class="case-lab-finish" aria-live="polite" hidden>Lab selesai. Lanjutkan tugas praktik di bawah, lalu kerjakan kuis Hari ' + day + '.</p>' +
+      '</section>';
+
+    var stages = [
+      { selector: '.case-lab-evidence', feedback: '.case-lab-clue-feedback', answer: lab.clue, why: lab.clueWhy },
+      { selector: '.case-lab-actions', feedback: '.case-lab-action-feedback', answer: lab.next, why: lab.nextWhy }
+    ];
+    var solved = [false, false];
+    stages.forEach(function (stage, stageIndex) {
+      var group = container.querySelector(stage.selector);
+      var feedback = container.querySelector(stage.feedback);
+      Array.from(group.querySelectorAll('button')).forEach(function (button) {
+        button.addEventListener('click', function () {
+          var chosen = Number(button.getAttribute('data-answer'));
+          Array.from(group.querySelectorAll('button')).forEach(function (item) {
+            var picked = item === button;
+            item.classList.toggle('is-selected', picked);
+            item.setAttribute('aria-pressed', picked ? 'true' : 'false');
+          });
+          var correct = chosen === stage.answer;
+          feedback.hidden = false;
+          feedback.className = 'lab-feedback ' + stage.feedback.slice(1) + ' ' + (correct ? 'is-ok' : 'is-err');
+          feedback.textContent = (correct ? 'Tepat. ' : 'Coba lagi. ') + stage.why;
+          solved[stageIndex] = correct;
+          container.querySelector('.case-lab-finish').hidden = !solved.every(Boolean);
+        });
+      });
+    });
+  }
+
   function renderDailyLab(track, day, container) {
     if (!container) return;
     var cases = window.DFIR_DAILY_LABS && window.DFIR_DAILY_LABS[track];
@@ -918,6 +969,7 @@
   window.DFIRLabs = {
     renderLab: renderLab,
     renderDailyLab: renderDailyLab,
+    renderCaseLab: renderCaseLab,
     computeSHA256: computeSHA256
   };
 })();

@@ -1,4 +1,4 @@
-var CACHE_NAME = 'dfir-osint-lab-v3';
+var CACHE_NAME = 'dfir-osint-lab-v4';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ var CORE_ASSETS = [
   './data/curriculum-part2.js',
   './data/osint-part1.js',
   './data/osint-part2.js',
+  './data/advanced-days.js',
   './data/daily-labs.js',
   './js/storage.js',
   './js/labs.js',

@@ -24,7 +24,7 @@
     return [
       {
         day: nextDay,
-        phase: 'Fase 6: Lanjutan (Hari 31+)',
+        phase: 'Fase 11: Materi Buatan',
         chfiModule: isOsint ? 'Lanjutan OSINT Lab 01: Praktik Terbuka' : 'Lanjutan Lab 01: Praktik Alat DFIR',
         title: isOsint ? 'Praktik Geolokasi & Verifikasi Terbuka Hari ' + nextDay : 'Praktik Analisis Artefak Lanjutan Hari ' + nextDay,
         estimatedMinutes: 45,
@@ -75,7 +75,7 @@
     var isOsint = activeTrack === 'osint';
     var trackName = isOsint ? 'OSINT' : 'Digital Forensik (CHFI)';
     var bucket = window.DFIRStorage.getTrackBucket(state, activeTrack);
-    var maxDay = curriculum.reduce(function (m, l) { return Math.max(m, l.day); }, 30);
+    var maxDay = curriculum.reduce(function (m, l) { return Math.max(m, l.day); }, 60);
     var nextDay = maxDay + 1;
     var customList = bucket.customDays.slice().sort(function (a, b) { return a.day - b.day; });
     var editingLesson = state._editingDayNumber
@@ -85,7 +85,7 @@
     var formValues = editingLesson
       ? {
           day: editingLesson.day,
-          phase: editingLesson.phase || 'Fase 6: Lanjutan (Hari 31+)',
+          phase: editingLesson.phase || 'Fase 11: Materi Buatan',
           chfiModule: editingLesson.chfiModule || '',
           title: editingLesson.title || '',
           estimatedMinutes: editingLesson.estimatedMinutes || 40,
@@ -103,7 +103,7 @@
         }
       : {
           day: nextDay,
-          phase: 'Fase 6: Lanjutan (Hari 31+)',
+          phase: 'Fase 11: Materi Buatan',
           chfiModule: isOsint ? 'Lanjutan OSINT' : 'Lanjutan DFIR',
           title: '',
           estimatedMinutes: 45,
@@ -121,8 +121,8 @@
         };
 
     container.innerHTML =
-      '<h1 class="page-heading">Kelola &amp; Update Materi - ' + escapeHTML(trackName) + ' (Hari 31+)</h1>' +
-      '<p class="page-lead">Kamu sedang mengelola kurikulum jalur <strong>' + escapeHTML(trackName) + '</strong>. Tambahkan Hari 31, 32, dan seterusnya di sini, atau perbarui hari mana pun tanpa memengaruhi jalur lain.</p>' +
+      '<h1 class="page-heading">Kelola &amp; Update Materi - ' + escapeHTML(trackName) + '</h1>' +
+      '<p class="page-lead">Kurikulum bawaan sudah tersedia sampai Hari 60. Kamu dapat mengubah hari mana pun atau menambah Hari ' + nextDay + ' dan seterusnya. Perubahanmu hanya berlaku pada jalur ini.</p>' +
 
       '<div class="manage-grid">' +
         '<section class="card-panel" aria-labelledby="editor-form-title">' +
@@ -141,7 +141,7 @@
               '<div class="field-group">' +
                 '<label for="ed-day" class="field-label">Nomor Hari</label>' +
                 '<input id="ed-day" class="field-input" type="number" min="1" step="1" value="' + escapeHTML(formValues.day) + '" required>' +
-                '<p class="field-hint">Isi 31 ke atas untuk materi lanjutan, atau 1-30 untuk memperbarui hari yang ada.</p>' +
+                '<p class="field-hint">Pilih Hari 1–60 untuk mengubah materi bawaan, atau Hari 61 ke atas untuk materi baru.</p>' +
               '</div>' +
               '<div class="field-group">' +
                 '<label for="ed-est" class="field-label">Estimasi Waktu (menit)</label>' +
@@ -152,7 +152,7 @@
             '<div class="form-grid-2">' +
               '<div class="field-group">' +
                 '<label for="ed-phase" class="field-label">Fase / Kelompok Materi</label>' +
-                '<input id="ed-phase" class="field-input" type="text" value="' + escapeHTML(formValues.phase) + '" placeholder="Fase 6: Lanjutan (Hari 31+)" required>' +
+                '<input id="ed-phase" class="field-input" type="text" value="' + escapeHTML(formValues.phase) + '" placeholder="Fase 11: Materi Buatan" required>' +
               '</div>' +
               '<div class="field-group">' +
                 '<label for="ed-chfi" class="field-label">Label Modul / Referensi CHFI</label>' +
@@ -234,7 +234,7 @@
 
         '<section class="card-panel" aria-labelledby="custom-list-title">' +
           '<h2 id="custom-list-title" class="chart-title">Daftar Materi Tambahan &amp; Yang Diubah</h2>' +
-          '<p class="field-hint" style="margin-bottom:14px;">Edit hari mana pun (termasuk Hari 1 sampai 30) dari tombol di bawah atau langsung dari halaman materi.</p>' +
+          '<p class="field-hint" style="margin-bottom:14px;">Pilih Hari 1 sampai 60 dari daftar ini, atau gunakan tombol edit pada halaman materi.</p>' +
           '<div class="form-grid-2" style="margin-bottom:14px;">' +
             '<div class="field-group">' +
               '<label for="quick-edit-day-select" class="field-label">Pilih Hari Mana Pun untuk Diedit</label>' +
@@ -250,8 +250,8 @@
           '</div>' +
           (customList.length === 0
             ? '<div class="state-box">' +
-                '<h3>Belum ada materi kustom atau Hari 31+</h3>' +
-                '<p>Saat ini website memuat 30 hari kurikulum bawaan. Gunakan formulir di atas atau fitur Import JSON di bawah saat kamu siap menambah Hari 31 dan seterusnya.</p>' +
+                '<h3>Belum ada materi buatanmu</h3>' +
+                '<p>Materi bawaan Hari 1–60 sudah tersedia. Gunakan formulir di atas untuk mengubahnya atau menambah Hari 61 dan seterusnya.</p>' +
               '</div>'
             : '<div class="table-wrap"><table class="data-table">' +
                 '<thead><tr><th>Hari</th><th>Judul</th><th>Fase</th><th>Aksi</th></tr></thead>' +
@@ -276,7 +276,7 @@
 
         '<section class="card-panel" aria-labelledby="import-export-title">' +
           '<h2 id="import-export-title" class="chart-title">Update Massal via JSON &amp; Cadangan Data</h2>' +
-          '<p class="field-hint" style="margin-bottom:14px;">30 hari ke depan, kamu bisa menyiapkan file JSON berisi Hari 31 sampai Hari 60 lalu mengimpornya sekaligus di sini. Tersedia contoh <code>' + (isOsint ? 'data/osint-lanjutan-template.json' : 'data/materi-lanjutan-template.json') + '</code> di folder proyekmu.</p>' +
+          '<p class="field-hint" style="margin-bottom:14px;">Gunakan JSON untuk mencadangkan perubahanmu atau menambah banyak hari setelah Hari 60. Contoh format tersedia di <code>' + (isOsint ? 'data/osint-lanjutan-template.json' : 'data/materi-lanjutan-template.json') + '</code>.</p>' +
 
           '<div class="button-row" style="margin-bottom:18px;">' +
             '<button type="button" id="export-full-backup-btn" class="btn btn-primary-navy">Ekspor Cadangan Lengkap (Progres + Materi)</button>' +
@@ -286,12 +286,12 @@
 
           '<div class="form-stack">' +
             '<div class="field-group">' +
-              '<label for="import-json-file" class="field-label">Impor File JSON (Materi Baru Hari 31+ atau File Cadangan Lengkap)</label>' +
+              '<label for="import-json-file" class="field-label">Impor File JSON (Perubahan Materi atau Cadangan Lengkap)</label>' +
               '<input id="import-json-file" type="file" accept=".json,application/json" class="field-input">' +
             '</div>' +
             '<div class="field-group">' +
               '<label for="import-json-paste" class="field-label">Atau Tempel Teks JSON Materi di Sini</label>' +
-              '<textarea id="import-json-paste" class="field-textarea field-mono" placeholder="Tempel array JSON materi [ { &quot;day&quot;: 31, ... } ] atau objek cadangan lengkap..."></textarea>' +
+              '<textarea id="import-json-paste" class="field-textarea field-mono" placeholder="Tempel array JSON materi [ { &quot;day&quot;: 61, ... } ] atau objek cadangan lengkap..."></textarea>' +
             '</div>' +
             '<div class="button-row">' +
               '<button type="button" id="import-paste-btn" class="btn btn-accent">Validasi &amp; Impor Teks JSON</button>' +
