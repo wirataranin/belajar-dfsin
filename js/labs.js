@@ -822,6 +822,86 @@
     });
   }
 
+  function renderDailyLab(track, day, container) {
+    if (!container) return;
+    var cases = window.DFIR_DAILY_LABS && window.DFIR_DAILY_LABS[track];
+    var lab = cases && cases[day];
+    if (!lab) {
+      container.innerHTML = '';
+      return;
+    }
+
+    var title = lab[0];
+    var caseText = lab[1];
+    var prompt = lab[2];
+    var choices = lab[3];
+    var answers = lab[4];
+    var explanation = lab[5];
+    var order = choices.map(function (_, index) { return index; });
+    for (var i = order.length - 1; i > 0; i--) {
+      var randomIndex = Math.floor(Math.random() * (i + 1));
+      var swap = order[i];
+      order[i] = order[randomIndex];
+      order[randomIndex] = swap;
+    }
+    container.innerHTML =
+      '<section class="lab-card daily-lab" aria-labelledby="daily-lab-title">' +
+        '<div class="lab-header">' +
+          '<h2 id="daily-lab-title" class="callout-title">Lab Interaktif Harian: ' + escapeHTML(title) + '</h2>' +
+          '<span class="lab-badge">LAB HARI ' + String(day).padStart(2, '0') + '</span>' +
+        '</div>' +
+        '<p class="daily-lab-intro">Baca kasusnya, pilih dua temuan atau tindakan, lalu periksa keputusanmu. Kamu bisa mencoba lagi.</p>' +
+        '<div class="daily-lab-case"><strong>Kasus latihan</strong><p>' + escapeHTML(caseText) + '</p></div>' +
+        '<p class="daily-lab-prompt">' + escapeHTML(prompt) + '</p>' +
+        '<div class="daily-lab-choices" role="group" aria-label="Pilih dua jawaban untuk lab hari ini">' +
+          order.map(function (index) {
+            return '<button type="button" class="daily-lab-choice" data-choice="' + index + '" aria-pressed="false">' + escapeHTML(choices[index]) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<p class="field-hint daily-lab-count" aria-live="polite">0 dari 2 dipilih</p>' +
+        '<button type="button" class="btn btn-accent daily-lab-check">Periksa Pilihan</button>' +
+        '<div class="lab-feedback daily-lab-feedback" role="status" aria-live="polite" hidden></div>' +
+      '</section>';
+
+    var buttons = Array.from(container.querySelectorAll('.daily-lab-choice'));
+    var count = container.querySelector('.daily-lab-count');
+    var feedback = container.querySelector('.daily-lab-feedback');
+    function selected() {
+      return buttons.filter(function (button) { return button.getAttribute('aria-pressed') === 'true'; });
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var isSelected = button.getAttribute('aria-pressed') === 'true';
+        if (!isSelected && selected().length >= 2) {
+          count.textContent = 'Dua pilihan sudah terisi. Batalkan salah satu jika ingin mengganti.';
+          return;
+        }
+        button.setAttribute('aria-pressed', isSelected ? 'false' : 'true');
+        button.classList.toggle('is-selected', !isSelected);
+        count.textContent = selected().length + ' dari 2 dipilih';
+        feedback.hidden = true;
+      });
+    });
+    container.querySelector('.daily-lab-check').addEventListener('click', function () {
+      var chosen = selected().map(function (button) { return Number(button.getAttribute('data-choice')); });
+      feedback.hidden = false;
+      if (chosen.length !== 2) {
+        feedback.className = 'lab-feedback daily-lab-feedback is-err';
+        feedback.textContent = 'Pilih tepat dua jawaban sebelum memeriksa.';
+        return;
+      }
+      var correct = answers.every(function (answer) { return chosen.indexOf(answer) !== -1; });
+      feedback.className = 'lab-feedback daily-lab-feedback ' + (correct ? 'is-ok' : 'is-err');
+      if (correct) {
+        feedback.textContent = 'Tepat. ' + explanation;
+      } else {
+        feedback.innerHTML = 'Belum tepat. Dua pilihan yang paling kuat: <strong>' +
+          answers.map(function (answer) { return escapeHTML(choices[answer]); }).join('</strong> dan <strong>') +
+          '</strong>. ' + escapeHTML(explanation);
+      }
+    });
+  }
+
   function renderLab(type, container) {
     if (!container) return;
     if (type === 'hash') return renderHashLab(container);
@@ -837,6 +917,7 @@
 
   window.DFIRLabs = {
     renderLab: renderLab,
+    renderDailyLab: renderDailyLab,
     computeSHA256: computeSHA256
   };
 })();

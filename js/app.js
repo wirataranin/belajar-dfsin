@@ -471,6 +471,8 @@
     var isDone = Boolean(bucket.completedDays[lesson.day]);
     var noteText = bucket.notes[lesson.day] || '';
     var savedChecks = bucket.checklists[lesson.day] || [];
+    var savedQuiz = bucket.quizScores && bucket.quizScores[lesson.day];
+    var dailyLab = window.DFIR_DAILY_LABS && window.DFIR_DAILY_LABS[activeTrack] && window.DFIR_DAILY_LABS[activeTrack][lesson.day];
     var prevLesson = curriculum.find(function (l) { return l.day === lesson.day - 1; });
     var nextLesson = curriculum.find(function (l) { return l.day === lesson.day + 1; });
 
@@ -523,8 +525,9 @@
       : '';
 
     var quizHtml = (lesson.quiz && lesson.quiz.length)
-      ? '<section class="lesson-section">' +
+      ? '<section class="lesson-section" id="quiz-section">' +
           '<h2>Kuis Cek Paham (' + lesson.quiz.length + ' Soal)</h2>' +
+          '<p>Jawab semua soal, lalu periksa untuk melihat pembahasan dan menyimpan skormu.</p>' +
           '<form id="lesson-quiz-form" class="quiz-card">' +
             lesson.quiz.map(function (q, qIdx) {
               return (
@@ -546,7 +549,9 @@
             }).join('') +
             '<div class="button-row" style="margin-top:16px;">' +
               '<button type="submit" class="btn btn-primary-navy">Periksa Jawaban Kuis</button>' +
-              '<span id="quiz-score-badge" style="align-self:center;font-weight:700;"></span>' +
+              '<span id="quiz-score-badge" class="quiz-score-badge" aria-live="polite">' +
+                (savedQuiz ? 'Skor terakhir: ' + Number(savedQuiz.score) + ' / ' + Number(savedQuiz.total) : '') +
+              '</span>' +
             '</div>' +
           '</form>' +
         '</section>'
@@ -588,6 +593,9 @@
             '<button type="button" id="edit-this-day-btn" class="btn btn-ghost">' +
               'Edit Materi Hari Ini' +
             '</button>' +
+            (dailyLab ? '<button type="button" id="jump-lab-btn" class="btn btn-secondary">Buka Lab Harian</button>' : '') +
+            (lesson.interactiveLab ? '<button type="button" id="jump-special-lab-btn" class="btn btn-secondary">Buka Lab Khusus</button>' : '') +
+            (lesson.quiz && lesson.quiz.length ? '<button type="button" id="jump-quiz-btn" class="btn btn-secondary">Kuis ' + lesson.quiz.length + ' Soal</button>' : '') +
           '</div>' +
         '</header>' +
 
@@ -600,6 +608,7 @@
         ) +
 
         sectionsHtml +
+        '<div id="daily-lab-slot"></div>' +
         '<div id="interactive-lab-slot"></div>' +
         glossaryHtml +
         practiceHtml +
@@ -629,9 +638,22 @@
         '</nav>' +
       '</article>';
 
+    if (dailyLab) {
+      window.DFIRLabs.renderDailyLab(activeTrack, lesson.day, container.querySelector('#daily-lab-slot'));
+    }
     if (lesson.interactiveLab) {
       window.DFIRLabs.renderLab(lesson.interactiveLab, container.querySelector('#interactive-lab-slot'));
     }
+
+    [['jump-lab-btn', 'daily-lab-slot'], ['jump-special-lab-btn', 'interactive-lab-slot'], ['jump-quiz-btn', 'quiz-section']]
+      .forEach(function (pair) {
+        var button = container.querySelector('#' + pair[0]);
+        if (button) {
+          button.addEventListener('click', function () {
+            container.querySelector('#' + pair[1]).scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      });
 
     container.querySelector('#toggle-complete-btn').addEventListener('click', function () {
       if (state[keys.completedDaysKey][lesson.day]) {
@@ -683,16 +705,18 @@
     if (quizForm) {
       quizForm.addEventListener('submit', function (e) {
         e.preventDefault();
+        var answered = lesson.quiz.every(function (_, qIdx) {
+          return Boolean(quizForm.querySelector('input[name="q-' + qIdx + '"]:checked'));
+        });
+        if (!answered) {
+          quizForm.querySelector('#quiz-score-badge').textContent = 'Jawab semua ' + lesson.quiz.length + ' soal dulu.';
+          return;
+        }
         var correctCount = 0;
         lesson.quiz.forEach(function (q, qIdx) {
           var selected = quizForm.querySelector('input[name="q-' + qIdx + '"]:checked');
           var expEl = quizForm.querySelector('#quiz-explain-' + qIdx);
           expEl.hidden = false;
-          if (!selected) {
-            expEl.className = 'quiz-explain is-wrong';
-            expEl.textContent = 'Belum dijawab. ' + (q.explanation || '');
-            return;
-          }
           var ans = Number(selected.value);
           if (ans === q.answerIndex) {
             correctCount++;

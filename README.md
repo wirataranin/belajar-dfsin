@@ -41,12 +41,12 @@ Dirancang dari nol menggunakan materi pelatihan dan doktrin resmi militer, PBB, 
 
 ## Fitur Aplikasi
 
-- **9 Lab Interaktif Langsung di Browser** (tanpa perlu install tool dulu):
+- **Lab Interaktif Setiap Hari**: 60 simulasi pemilihan bukti dan tindakan untuk Hari 1–30 pada kedua jalur, dengan umpan balik langsung. Sembilan lab khusus tetap tersedia (tanpa perlu instal alat tambahan):
   - **DFIR (5 Lab):** Generator & Verifikator Hash SHA-256 (Hari 3), Validator Chain of Custody (Hari 4), Inspektor Magic Bytes File Lokal/Sampel (Hari 11), Detektif Header Email Phishing (Hari 22), dan Penyusun Timeline & Normalisasi UTC (Hari 29).
   - **OSINT (4 Lab):** Pembangun Kueri Google Dork (Hari 7), Inspektor Rekaman DNS & Cloud/SaaS (Hari 14), Detektif Petunjuk Geolokasi Visual (Hari 22), dan Matriks Evaluasi Sumber NATO `A-F / 1-6` (Hari 28).
 - **Stopwatch Belajar + Catat Manual**: Mengukur durasi belajar per materi, dapat dijeda/lanjutkan, serta tetap aman jika halaman di-refresh (`localStorage`).
 - **Grafik & Analitik Belajar (Per Jalur)**: Grafik batang 14 hari terakhir vs target harian (SVG interaktif), progres per fase kurikulum, peta waktu per hari, streak konsistensi, dan riwayat sesi.
-- **Materi Harian Lengkap**: Analogi pemula, penjelasan bertahap, glosarium istilah, latihan aman, checklist interaktif, kuis pilihan ganda dengan pembahasan langsung, serta kotak catatan pribadi tersimpan otomatis.
+- **Materi Harian Lengkap**: Analogi pemula, penjelasan bertahap, glosarium istilah, latihan aman, checklist interaktif, kuis 3 soal pada setiap hari dengan pembahasan dan skor tersimpan, serta kotak catatan pribadi tersimpan otomatis. Tombol di awal materi membawa pembaca langsung ke lab dan kuis.
 - **Update Materi Hari 31+ & Backup JSON**: Formulir visual untuk mengedit hari 1-30 atau menambah Hari 31, 32, 33+ secara terpisah per jalur, impor/ekspor JSON massal (tersedia contoh `data/materi-lanjutan-template.json` dan `data/osint-lanjutan-template.json`), serta ekspor/pulihkan cadangan penuh.
 - **Mode Terang & Mode Gelap**: Desain kontras tinggi lulus standar keterbacaan WCAG AA dan responsif di desktop, tablet, dan ponsel.
 
@@ -111,6 +111,7 @@ DF/
 ├── styles/
 │   └── main.css                      # Seluruh styling mode terang/gelap dan responsif
 ├── data/
+│   ├── daily-labs.js                 # 60 simulasi lab harian untuk DFIR dan OSINT
 │   ├── curriculum-part1.js           # Kurikulum DFIR / CHFI Hari 1-15
 │   ├── curriculum-part2.js           # Kurikulum DFIR / CHFI Hari 16-30
 │   ├── materi-lanjutan-template.json # Template impor JSON Hari 31+ untuk jalur DFIR

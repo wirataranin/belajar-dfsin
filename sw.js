@@ -1,4 +1,4 @@
-var CACHE_NAME = 'dfir-osint-lab-v2';
+var CACHE_NAME = 'dfir-osint-lab-v3';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ var CORE_ASSETS = [
   './data/curriculum-part2.js',
   './data/osint-part1.js',
   './data/osint-part2.js',
+  './data/daily-labs.js',
   './js/storage.js',
   './js/labs.js',
   './js/charts.js',
@@ -33,7 +34,7 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(
         keys.map(function (key) {
-          if (key !== CACHE_NAME) {
+          if (key.indexOf('dfir-osint-lab-') === 0 && key !== CACHE_NAME) {
             return caches.delete(key);
           }
           return null;
@@ -60,7 +61,9 @@ self.addEventListener('fetch', function (event) {
       })
       .catch(function () {
         return caches.match(event.request).then(function (cached) {
-          return cached || caches.match('./index.html');
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') return caches.match('./index.html');
+          return Response.error();
         });
       })
   );
